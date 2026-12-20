@@ -1,0 +1,282 @@
+{
+  "configuration_version": 2,
+  "description": "Historical standalone baseline and MPNet training configurations.",
+  "upstream_dependency": {
+    "repository": "https://github.com/skinan/DeepMetaIoT.git",
+    "commit": "da126d9163e029ed839f43beef3653e65ecce850",
+    "source_files": [
+      {
+        "relative_path": "scripts/senseur.py",
+        "sha256": "1c065ef28db690b32e2bcae99cb574bdebd5101e3684781add1626fde4cd39de",
+        "functions": [
+          "conv_block",
+          "time_series_encoder",
+          "cross_residual_dense_block"
+        ]
+      },
+      {
+        "relative_path": "scripts/ts-m.py",
+        "sha256": "37d6c5c41ebc7a08284fff5e38a72544ca698e2762d469d7e2e29f2b101d20a1",
+        "functions": [
+          "conv_block",
+          "time_series_encoder",
+          "cross_residual_dense_block"
+        ]
+      },
+      {
+        "relative_path": "scripts/ts-n.py",
+        "sha256": "ce5527da113e3d37449eceb89aaee7030855eddfc3217e93efe9e1094ed3751a",
+        "functions": [
+          "conv_block",
+          "time_series_encoder",
+          "cross_residual_dense_block"
+        ]
+      }
+    ],
+    "bundled": false,
+    "redistribution_permission_verified": false
+  },
+  "experiments": {
+    "baseline_senseur": {
+      "experiment": "baseline",
+      "dataset": "SensEUR",
+      "samples": 1090,
+      "time_steps": 194,
+      "classes": 12,
+      "train_samples": 763,
+      "test_samples": 327,
+      "metadata_encoder": "sentence-transformers/all-MiniLM-L6-v2",
+      "metadata_dimensions": 384,
+      "epochs": 200,
+      "seed": 100,
+      "batch_size": null,
+      "optimizer": "Adam",
+      "learning_rate": 0.0001,
+      "loss": "CategoricalCrossentropy",
+      "from_logits": false,
+      "label_smoothing": 0.0,
+      "metrics": [
+        "accuracy",
+        "f1_score_macro",
+        "f1_score_avg"
+      ],
+      "validation_partition": "test",
+      "validation_expressions": [
+        "([X_test, M_test], y_test)"
+      ],
+      "historical_script_sha256": "8a187aa7a4e87cbf0d896b805e8590a1dcf7b159ffa30dd7bb90d77608a27c68",
+      "runtime_reproduction_verified": false,
+      "batch_size_policy": "omit_argument",
+      "expected_framework_default_batch_size": 32,
+      "historical_effective_batch_size_verified": false,
+      "batch_size_evidence": "Historical model.fit call omitted the batch_size argument and used array-based inputs.",
+      "framework_default_evidence_status": "Expected Keras array-input default; not independently verified in historical environment.",
+      "batch_size_argument_omitted_verified": true
+    },
+    "baseline_ts_m": {
+      "experiment": "baseline",
+      "dataset": "TS-M",
+      "samples": 2121,
+      "time_steps": 96,
+      "classes": 21,
+      "train_samples": 1484,
+      "test_samples": 637,
+      "metadata_encoder": "sentence-transformers/all-MiniLM-L6-v2",
+      "metadata_dimensions": 384,
+      "epochs": 200,
+      "seed": 100,
+      "batch_size": null,
+      "optimizer": "Adam",
+      "learning_rate": 0.01,
+      "loss": "CategoricalCrossentropy",
+      "from_logits": false,
+      "label_smoothing": 0.0,
+      "metrics": [
+        "accuracy",
+        "f1_score_macro",
+        "f1_score_avg"
+      ],
+      "validation_partition": "test",
+      "validation_expressions": [
+        "([X_test, M_test], y_test)"
+      ],
+      "historical_script_sha256": "838f82a2f39f10d23ce7bf15aa0a39757cfa93bc001724bd03652fd66f91f469",
+      "runtime_reproduction_verified": false,
+      "batch_size_policy": "omit_argument",
+      "expected_framework_default_batch_size": 32,
+      "historical_effective_batch_size_verified": false,
+      "batch_size_evidence": "Historical model.fit call omitted the batch_size argument and used array-based inputs.",
+      "framework_default_evidence_status": "Expected Keras array-input default; not independently verified in historical environment.",
+      "batch_size_argument_omitted_verified": true
+    },
+    "baseline_ts_n": {
+      "experiment": "baseline",
+      "dataset": "TS-N",
+      "samples": 1018,
+      "time_steps": 168,
+      "classes": 19,
+      "train_samples": 712,
+      "test_samples": 306,
+      "metadata_encoder": "sentence-transformers/all-MiniLM-L6-v2",
+      "metadata_dimensions": 384,
+      "epochs": 200,
+      "seed": 100,
+      "batch_size": null,
+      "optimizer": "Adam",
+      "learning_rate": 0.0001,
+      "loss": "CategoricalCrossentropy",
+      "from_logits": false,
+      "label_smoothing": 0.0,
+      "metrics": [
+        "accuracy",
+        "f1_score_macro",
+        "f1_score_avg"
+      ],
+      "validation_partition": "test",
+      "validation_expressions": [
+        "([X_test, M_test], y_test)"
+      ],
+      "historical_script_sha256": "9bb83fb500ab83fd0af004d716c3c6c44ee8374bf2ab97cbe7c1d99859821054",
+      "runtime_reproduction_verified": false,
+      "batch_size_policy": "omit_argument",
+      "expected_framework_default_batch_size": 32,
+      "historical_effective_batch_size_verified": false,
+      "batch_size_evidence": "Historical model.fit call omitted the batch_size argument and used array-based inputs.",
+      "framework_default_evidence_status": "Expected Keras array-input default; not independently verified in historical environment.",
+      "batch_size_argument_omitted_verified": true
+    },
+    "improvement_1_senseur": {
+      "experiment": "improvement_1",
+      "dataset": "SensEUR",
+      "samples": 1090,
+      "time_steps": 194,
+      "classes": 12,
+      "train_samples": 763,
+      "test_samples": 327,
+      "metadata_encoder": "sentence-transformers/all-mpnet-base-v2",
+      "metadata_dimensions": 768,
+      "epochs": 200,
+      "seed": 100,
+      "batch_size": null,
+      "optimizer": "Adam",
+      "learning_rate": 0.0001,
+      "loss": "CategoricalCrossentropy",
+      "from_logits": false,
+      "label_smoothing": 0.0,
+      "metrics": [
+        "accuracy",
+        "f1_score_macro",
+        "f1_score_avg"
+      ],
+      "validation_partition": "test",
+      "validation_expressions": [
+        "([X_test, M_test], y_test)"
+      ],
+      "historical_script_sha256": "4c1b4075186d731cb7a8c643f8acb3710e2815f8224d6987ed36427d1b035ba3",
+      "runtime_reproduction_verified": false,
+      "batch_size_policy": "omit_argument",
+      "expected_framework_default_batch_size": 32,
+      "historical_effective_batch_size_verified": false,
+      "batch_size_evidence": "Historical model.fit call omitted the batch_size argument and used array-based inputs.",
+      "framework_default_evidence_status": "Expected Keras array-input default; not independently verified in historical environment.",
+      "batch_size_argument_omitted_verified": true
+    },
+    "improvement_1_ts_m": {
+      "experiment": "improvement_1",
+      "dataset": "TS-M",
+      "samples": 2121,
+      "time_steps": 96,
+      "classes": 21,
+      "train_samples": 1484,
+      "test_samples": 637,
+      "metadata_encoder": "sentence-transformers/all-mpnet-base-v2",
+      "metadata_dimensions": 768,
+      "epochs": 200,
+      "seed": 100,
+      "batch_size": null,
+      "optimizer": "Adam",
+      "learning_rate": 0.0001,
+      "loss": "CategoricalCrossentropy",
+      "from_logits": false,
+      "label_smoothing": 0.0,
+      "metrics": [
+        "accuracy",
+        "f1_score_macro",
+        "f1_score_avg"
+      ],
+      "validation_partition": "test",
+      "validation_expressions": [
+        "([X_test, M_test], y_test)"
+      ],
+      "historical_script_sha256": "4713d52f0ca2e1f0c942b4f5a50701eaa37c60f7a1b396ef9432ee2e61e66b53",
+      "runtime_reproduction_verified": false,
+      "batch_size_policy": "omit_argument",
+      "expected_framework_default_batch_size": 32,
+      "historical_effective_batch_size_verified": false,
+      "batch_size_evidence": "Historical model.fit call omitted the batch_size argument and used array-based inputs.",
+      "framework_default_evidence_status": "Expected Keras array-input default; not independently verified in historical environment.",
+      "batch_size_argument_omitted_verified": true
+    },
+    "improvement_1_ts_n": {
+      "experiment": "improvement_1",
+      "dataset": "TS-N",
+      "samples": 1018,
+      "time_steps": 168,
+      "classes": 19,
+      "train_samples": 712,
+      "test_samples": 306,
+      "metadata_encoder": "sentence-transformers/all-mpnet-base-v2",
+      "metadata_dimensions": 768,
+      "epochs": 200,
+      "seed": 100,
+      "batch_size": null,
+      "optimizer": "Adam",
+      "learning_rate": 0.0001,
+      "loss": "CategoricalCrossentropy",
+      "from_logits": false,
+      "label_smoothing": 0.0,
+      "metrics": [
+        "accuracy",
+        "f1_score_macro",
+        "f1_score_avg"
+      ],
+      "validation_partition": "test",
+      "validation_expressions": [
+        "([X_test, M_test], y_test)"
+      ],
+      "historical_script_sha256": "1b0236554f7128287b59109349d01368c6416ab440e9df12b7c6b01550ce2351",
+      "runtime_reproduction_verified": false,
+      "batch_size_policy": "omit_argument",
+      "expected_framework_default_batch_size": 32,
+      "historical_effective_batch_size_verified": false,
+      "batch_size_evidence": "Historical model.fit call omitted the batch_size argument and used array-based inputs.",
+      "framework_default_evidence_status": "Expected Keras array-input default; not independently verified in historical environment.",
+      "batch_size_argument_omitted_verified": true
+    }
+  },
+  "methodological_notes": [
+    "The TS-M baseline used learning rate 0.01; the retained MPNet experiment used 0.0001.",
+    "Historical standalone validation used the test partition where confirmed by source inspection.",
+    "These historical settings must not be described as a strictly controlled held-out comparison.",
+    "TS-N baseline and MPNet metadata inputs also differed in text preprocessing.",
+    "Full training reproducibility and numerical embedding regeneration remain unverified.",
+    "All six historical standalone model.fit calls omitted batch_size. Portable historical reproduction must omit this argument rather than force an explicit batch size.",
+    "A batch size of 32 is the expected Keras array-input default, not an independently measured historical value."
+  ],
+  "unresolved_parameters": [],
+  "configuration_ready_for_training": false,
+  "source_configuration_finalized": true,
+  "remaining_runtime_uncertainties": [
+    "Historical effective batch size not independently verified.",
+    "Historical framework environment not fully established.",
+    "Portable model construction and training utilities not yet validated.",
+    "Full training reproducibility not verified."
+  ],
+  "batch_size_review_provenance": {
+    "diagnostic_report_sha256": "2cdcffc8b341e8eb36172412a97af85896702237af5bfcc4859e657d10d9d4a6",
+    "original_configuration_sha256": "1b309f1998d837dbf37223a88e820492fd4a771824303e588c374daa2134c874",
+    "historical_fit_calls_verified": 6,
+    "explicit_batch_size_arguments": 0,
+    "installed_default_source_evidence_found": false
+  }
+}

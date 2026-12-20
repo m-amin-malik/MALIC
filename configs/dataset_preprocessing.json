@@ -1,0 +1,126 @@
+{
+  "protocol": "historical_deepmetaiot_preprocessing",
+  "normalization": "none",
+  "feature_dtype": "float32",
+  "label_dtype": "int64",
+  "preserve_raw_row_order": true,
+  "preserve_time_series_column_order": true,
+  "metadata_conversion": "astype(str)",
+  "datasets": {
+    "TS-N": {
+      "filename": "TS-N.csv",
+      "format": "csv",
+      "encoding": "latin-1",
+      "samples": 1018,
+      "time_steps": 168,
+      "classes": 19,
+      "train_samples": 712,
+      "test_samples": 306,
+      "metadata_column": "sensor_name",
+      "excluded_columns": [
+        "label",
+        "sensor_name",
+        "channel_id",
+        "last_updated_channel",
+        "start_date",
+        "end_date"
+      ],
+      "missing_value_strategy": "replace_none_coerce_numeric_fillna",
+      "mask_value": 1e-16,
+      "label_mapping": {
+        "appliance temperature": 0,
+        "humidity": 1,
+        "pressure": 2,
+        "indoor air temperature": 3,
+        "outdoor air temperature": 4,
+        "wind speed": 5,
+        "light": 6,
+        "air quality": 7,
+        "wind direction": 8,
+        "voltage": 9,
+        "current intensity": 10,
+        "wireless RSSI": 11,
+        "heat index": 12,
+        "dewpoint": 13,
+        "rain index": 14,
+        "PM 1": 15,
+        "PM 2.5": 16,
+        "PM 10": 17,
+        "CO2": 18
+      },
+      "historical_source_cells": [
+        39,
+        40
+      ],
+      "mpnet_source_cell": 95,
+      "mpnet_csv_encoding": "utf-8"
+    },
+    "TS-M": {
+      "filename": "TS-M.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "samples": 2121,
+      "time_steps": 96,
+      "classes": 21,
+      "train_samples": 1484,
+      "test_samples": 637,
+      "metadata_column": "metadata_0",
+      "excluded_columns": [
+        "database_id",
+        "metadata_0",
+        "metadata_1",
+        "metadata_2",
+        "metadata_3",
+        "metadata_4",
+        "metadata_5",
+        "metadata_6",
+        "label"
+      ],
+      "missing_value_strategy": "require_finite",
+      "mask_value": null,
+      "label_mapping": null,
+      "historical_source_cells": [
+        56,
+        57
+      ],
+      "mpnet_source_cell": 96
+    },
+    "SensEUR": {
+      "filename": "SensEUR.xlsx",
+      "format": "excel",
+      "encoding": null,
+      "samples": 1090,
+      "time_steps": 194,
+      "classes": 12,
+      "train_samples": 763,
+      "test_samples": 327,
+      "metadata_column": "metadata",
+      "excluded_columns": [
+        "metadata",
+        "label"
+      ],
+      "missing_value_strategy": "fillna",
+      "mask_value": 1e-16,
+      "label_mapping": {
+        "Atmospheric pressure": 0,
+        "Ambient Temperature": 1,
+        "Ambient Relative humidity": 2,
+        "Internal Temperature": 3,
+        "Internal Relative humidity": 4,
+        "CO": 5,
+        "CO2": 6,
+        "NO": 7,
+        "NO2": 8,
+        "PM10": 9,
+        "PM2.5": 10,
+        "PM1": 11
+      },
+      "historical_source_cells": [
+        69,
+        71,
+        72
+      ],
+      "mpnet_source_cell": 97
+    }
+  }
+}

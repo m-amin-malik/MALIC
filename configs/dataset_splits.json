@@ -1,0 +1,104 @@
+{
+  "description": "Historical DeepMetaIoT experimental split configurations",
+  "datasets": {
+    "TS-N": {
+      "slug": "ts_n",
+      "samples": 1018,
+      "time_steps": 168,
+      "classes": 19,
+      "training": 712,
+      "test": 306,
+      "pool": 569,
+      "validation": 143,
+      "initial_labeled": 114,
+      "initial_unlabeled": 455,
+      "baseline_split_directory": "TS-N_splits",
+      "metadata_column": "sensor_name",
+      "budgets": {
+        "20": 114,
+        "40": 228,
+        "60": 342,
+        "80": 456,
+        "100": 569
+      }
+    },
+    "TS-M": {
+      "slug": "ts_m",
+      "samples": 2121,
+      "time_steps": 96,
+      "classes": 21,
+      "training": 1484,
+      "test": 637,
+      "pool": 1187,
+      "validation": 297,
+      "initial_labeled": 238,
+      "initial_unlabeled": 949,
+      "baseline_split_directory": "TS-M_splits",
+      "metadata_column": "metadata_0",
+      "budgets": {
+        "20": 238,
+        "40": 475,
+        "60": 712,
+        "80": 950,
+        "100": 1187
+      }
+    },
+    "SensEUR": {
+      "slug": "senseur",
+      "samples": 1090,
+      "time_steps": 194,
+      "classes": 12,
+      "training": 763,
+      "test": 327,
+      "pool": 610,
+      "validation": 153,
+      "initial_labeled": 122,
+      "initial_unlabeled": 488,
+      "baseline_split_directory": "SensEUR_splits",
+      "metadata_column": null,
+      "budgets": {
+        "20": 122,
+        "40": 244,
+        "60": 366,
+        "80": 488,
+        "100": 610
+      }
+    }
+  },
+  "index_coordinate_systems": {
+    "train_indices.npy": "original_dataset",
+    "test_indices.npy": "original_dataset",
+    "pool_indices.npy": "training_relative",
+    "validation_indices.npy": "training_relative",
+    "initial_labeled_indices.npy": "training_relative",
+    "initial_unlabeled_indices.npy": "training_relative"
+  },
+  "historical_split_policy": {
+    "reuse_saved_indices": true,
+    "preserve_original_order": true,
+    "generate_new_splits": false,
+    "allow_test_overlap": false
+  },
+  "research_scope": {
+    "improvement_1": [
+      "TS-N",
+      "TS-M",
+      "SensEUR"
+    ],
+    "improvement_2": [
+      "TS-N",
+      "TS-M",
+      "SensEUR"
+    ],
+    "combined_evaluation": [
+      "TS-N",
+      "SensEUR"
+    ]
+  },
+  "verification": {
+    "partition_integrity_verified": true,
+    "historical_file_order_preserved": true,
+    "raw_dataset_alignment_verified": false,
+    "complete_preprocessing_verified": false
+  }
+}

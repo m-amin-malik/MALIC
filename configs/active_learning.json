@@ -1,0 +1,70 @@
+{
+  "improvement": "uncertainty_based_active_learning",
+  "acquisition_strategies": {
+    "baseline": "random_sampling",
+    "proposed": "least_confidence_sampling"
+  },
+  "random_seed": 100,
+  "random_generator": "numpy.random.default_rng",
+  "random_replacement": false,
+  "least_confidence": {
+    "confidence_score": "maximum_class_probability",
+    "selection_order": "ascending_confidence",
+    "tie_breaking": "ascending_original_sample_index",
+    "returned_indices": "ascending_sample_index",
+    "probability_dtype": "float64",
+    "probability_sum_atol": 0.0001
+  },
+  "label_budget_percentages": [
+    20,
+    40,
+    60,
+    80,
+    100
+  ],
+  "datasets": {
+    "TS-N": {
+      "pool_size": 569,
+      "classes": 19,
+      "budgets": [
+        114,
+        228,
+        342,
+        456,
+        569
+      ]
+    },
+    "TS-M": {
+      "pool_size": 1187,
+      "classes": 21,
+      "budgets": [
+        238,
+        475,
+        712,
+        950,
+        1187
+      ]
+    },
+    "SensEUR": {
+      "pool_size": 610,
+      "classes": 12,
+      "budgets": [
+        122,
+        244,
+        366,
+        488,
+        610
+      ]
+    }
+  },
+  "combined_evaluation_datasets": [
+    "TS-N",
+    "SensEUR"
+  ],
+  "validation_samples_excluded_from_acquisition_pool": true,
+  "notes": [
+    "Budget counts correspond to the verified research pools.",
+    "Training initialization and checkpoint protocols are documented separately.",
+    "Synthetic acquisition tests do not reproduce historical model predictions."
+  ]
+}

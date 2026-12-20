@@ -1,0 +1,43 @@
+{
+  "improvement": "semantic_metadata_embeddings",
+  "baseline_model": {
+    "name": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dimension": 384
+  },
+  "improved_model": {
+    "name": "sentence-transformers/all-mpnet-base-v2",
+    "embedding_dimension": 768,
+    "batch_size": 32,
+    "normalize_embeddings": true,
+    "dtype": "float32",
+    "revision": null
+  },
+  "datasets": {
+    "TS-N": {
+      "samples": 1018,
+      "expected_embedding_shape": [
+        1018,
+        768
+      ]
+    },
+    "TS-M": {
+      "samples": 2121,
+      "expected_embedding_shape": [
+        2121,
+        768
+      ]
+    },
+    "SensEUR": {
+      "samples": 1090,
+      "expected_embedding_shape": [
+        1090,
+        768
+      ]
+    }
+  },
+  "metadata_order_preserved": true,
+  "dataset_preprocessing": "Separate dataset-specific implementation",
+  "provenance": "Portable implementation based on verified historical embedding configuration",
+  "historical_model_revision_verified": false,
+  "numerical_equivalence_to_historical_embeddings_verified": false
+}

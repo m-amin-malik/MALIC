@@ -1,0 +1,1 @@
+"""External architecture integration utilities."""

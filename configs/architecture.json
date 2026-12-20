@@ -1,0 +1,53 @@
+{
+  "configuration_version": 1,
+  "upstream_repository": "https://github.com/skinan/DeepMetaIoT.git",
+  "upstream_commit": "da126d9163e029ed839f43beef3653e65ecce850",
+  "upstream_source_sha256": {
+    "scripts/senseur.py": "1c065ef28db690b32e2bcae99cb574bdebd5101e3684781add1626fde4cd39de",
+    "scripts/ts-m.py": "37d6c5c41ebc7a08284fff5e38a72544ca698e2762d469d7e2e29f2b101d20a1",
+    "scripts/ts-n.py": "ce5527da113e3d37449eceb89aaee7030855eddfc3217e93efe9e1094ed3751a"
+  },
+  "required_architecture_functions": [
+    "conv_block",
+    "cross_residual_dense_block",
+    "time_series_encoder"
+  ],
+  "datasets": {
+    "TS-N": {
+      "source_file": "scripts/ts-n.py",
+      "time_steps": 168,
+      "classes": 19,
+      "mask_value": 1e-16
+    },
+    "TS-M": {
+      "source_file": "scripts/ts-m.py",
+      "time_steps": 96,
+      "classes": 21,
+      "mask_value": null
+    },
+    "SensEUR": {
+      "source_file": "scripts/senseur.py",
+      "time_steps": 194,
+      "classes": 12,
+      "mask_value": 1e-16
+    }
+  },
+  "supported_metadata_dimensions": [
+    384,
+    768
+  ],
+  "gru_use_cudnn": false,
+  "classification_activation": "softmax",
+  "optimizer": "Adam",
+  "loss": "CategoricalCrossentropy",
+  "from_logits": false,
+  "label_smoothing": 0.0,
+  "metrics": [
+    "accuracy",
+    "f1_score_macro",
+    "f1_score_avg"
+  ],
+  "external_source_required": true,
+  "upstream_source_bundled": false,
+  "upstream_redistribution_verified": false
+}

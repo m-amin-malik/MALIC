@@ -1,0 +1,9 @@
+# Optional metadata embedding dependencies.
+# Install platform-compatible PyTorch separately.
+# Historical PyTorch: 2.14.1+cu130
+
+-r requirements.txt
+sentence-transformers==5.7.0
+transformers==5.24.0
+huggingface-hub==1.33.0
+tqdm==4.67.3

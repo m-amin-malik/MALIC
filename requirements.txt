@@ -1,0 +1,10 @@
+# Recorded core research dependency versions.
+# Clean-environment installation is not yet verified.
+
+tensorflow==2.21.0
+keras==3.13.2
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.16.3
+h5py==3.14.0
