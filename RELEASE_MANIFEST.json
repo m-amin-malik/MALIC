@@ -1,283 +1,196 @@
 {
-  "manifest_schema_version": 1,
-  "project": "MALIC",
-  "release": "release-candidate",
-  "release_status": "private_release_candidate",
-  "generated_at_utc": "2026-12-19T23:56:19.335288+00:00",
-  "description": "Research implementation extending DeepMetaIoT with MPNet-based semantic metadata representations and least-confidence active learning.",
-  "upstream": {
-    "project": "DeepMetaIoT",
-    "repository": "https://github.com/skinan/DeepMetaIoT",
-    "commit": "da126d9163e029ed839f43beef3653e65ecce850",
-    "paper_doi": "10.1109/JIOT.2025.3595556",
-    "upstream_repository_bundled": false,
-    "redistribution_permission_verified": false
-  },
-  "methodological_improvements": [
-    {
-      "number": 1,
-      "name": "Enhanced semantic metadata representation",
-      "method": "MPNet",
-      "embedding_dimensions": 768,
-      "directory": "improvement_1/embedding_generation/",
-      "datasets": [
-        "TS-N",
-        "TS-M",
-        "SensEUR"
-      ]
-    },
-    {
-      "number": 2,
-      "name": "Uncertainty-based active learning",
-      "method": "Least Confidence",
-      "directory": "improvement_2/active_learning/",
-      "datasets": [
-        "TS-N",
-        "TS-M",
-        "SensEUR"
-      ]
-    }
-  ],
-  "combined_configuration": {
-    "name": "MALIC",
-    "metadata_encoder": "MPNet",
-    "acquisition_strategy": "Least Confidence",
-    "datasets": [
-      "TS-N",
-      "SensEUR"
-    ],
-    "labeling_budgets_percent": [
-      20,
-      40,
-      60,
-      80,
-      100
-    ],
-    "independent_third_improvement": false
-  },
-  "benchmark": {
-    "primary": "Original published DeepMetaIoT Table II",
-    "secondary": "Controlled own reproduction and matched-budget references",
-    "published_f1_reported_averaging": "macro",
-    "published_weighted_f1_reported": false,
-    "published_reference_values": {
-      "TS-M": {
-        "accuracy_percent": 92.31,
-        "reported_macro_f1_percent": 94.61
-      },
-      "TS-N": {
-        "accuracy_percent": 81.05,
-        "reported_macro_f1_percent": 86.9
-      },
-      "SensEUR": {
-        "accuracy_percent": 95.72,
-        "reported_macro_f1_percent": 96.39
-      }
-    },
-    "exact_metric_implementation_equivalence_verified": false,
-    "exact_evaluation_protocol_equivalence_verified": false
-  },
-  "verification": {
-    "automated_tests_passed": 75,
-    "automated_tests_failed": 0,
-    "automated_tests_skipped": 0,
-    "cli_smoke_tests_passed": 2,
-    "python_source_files_verified": 25,
-    "experimental_configurations_verified": 6,
-    "numerical_table_rows_preserved": 63,
-    "python_version_used_for_final_tests": "3.13.18",
-    "statistical_accuracy_comparisons": 27,
-    "significant_accuracy_comparisons_after_holm": 0,
-    "statistical_superiority_established": false,
-    "statistical_equivalence_established": false,
-    "statistical_noninferiority_established": false,
-    "full_training_reproducibility_independently_verified": false,
-    "historical_bootstrap_exact_reproduction_verified": false
-  },
-  "known_limitations": [
-    "Single-seed historical evaluation.",
-    "Standalone historical and held-out active learning experiments use different evaluation protocols.",
-    "TS-M active learning results represent validation performance rather than independent held-out testing.",
-    "TS-N 60% labeling budget is a retrospective descriptive operating point.",
-    "SensEUR 80% budget is recorded as validation-selected, but original selection chronology has not been independently reconstructed.",
-    "Historical SensEUR prediction alignment relies on reviewed source code and artifact provenance.",
-    "Pandas emitted a non-blocking downcasting FutureWarning during synthetic preprocessing tests.",
-    "No statistical superiority, equivalence, or non-inferiority was established.",
-    "External architecture and research resources are required for complete experimental reproduction."
-  ],
   "distribution": {
-    "public_release_approved": false,
-    "upstream_redistribution_permission_verified": false,
-    "distribution_license_assigned": false,
-    "datasets_bundled": false,
+    "author_confirmed_authority_to_publish_including_applicable_approvals": true,
+    "author_confirmed_independently_developed_or_permitted_material": true,
     "checkpoints_bundled": false,
+    "datasets_bundled": false,
+    "distribution_license_assigned": false,
     "embeddings_bundled": false,
-    "internal_audit_reports_bundled": false,
-    "original_paper_bundled": false
+    "github_visibility_at_packaging": "not_independently_verified",
+    "independent_legal_clearance_verified": false,
+    "public_release_authorized_by_author": true,
+    "upstream_redistribution_permission_verified": false,
+    "upstream_source_bundled": false
   },
-  "integrity": {
-    "hash_algorithm": "SHA-256",
-    "payload_file_count": 39,
-    "repository_file_count": 40,
-    "manifest_self_hash_excluded": true,
-    "previous_manifest_sha256": "6785da364225c8f91269c2c6abd364a398658126b3816dbc3c950e055702a6a6",
-    "payload_files": {
-      ".gitignore": {
-        "sha256": "c734d05f93ab7a610d3b42e3958e5d271962de10847fc6f2b79677d25f33a670",
-        "bytes": 808
-      },
-      "README.md": {
-        "sha256": "ed6e61df7fe04c3f8da21004c009a150e0a6ee5d3dbda2068a36459de317c3fc",
-        "bytes": 5279
-      },
-      "configs/active_learning.json": {
-        "sha256": "16929a7d180274352e2dc9374ba7c1d95cec6b4ae0446892f11d589c80c38b3f",
-        "bytes": 1526
-      },
-      "configs/architecture.json": {
-        "sha256": "2c2ea491a295e316db1003a94ea04bafe61f30df0087553ea13acc2a05ff1a27",
-        "bytes": 1454
-      },
-      "configs/dataset_preprocessing.json": {
-        "sha256": "44db550cd071f098babd1b080c93e22be89f9e6e03792055c8baf99bba364362",
-        "bytes": 3043
-      },
-      "configs/dataset_splits.json": {
-        "sha256": "a9f6f30a87be42cccb3845aa874d4c96a490b95f7391f4430215cf3e1f30eb7f",
-        "bytes": 2463
-      },
-      "configs/metadata_embeddings.json": {
-        "sha256": "2b877ab5061f1581883f948b648ce333af4779cb6d623bec3c032e18380e3d47",
-        "bytes": 1062
-      },
-      "configs/standalone_training.json": {
-        "sha256": "128cecded75201dc85d19754a84861fdc9406601b72b23634c595abbf5971493",
-        "bytes": 11001
-      },
-      "docs/ATTRIBUTION.md": {
-        "sha256": "7cd029a96cb6f474f5862d58680552124ca6b3d58e37c1a6f3e46c3d3176882f",
-        "bytes": 1663
-      },
-      "docs/ENVIRONMENT.md": {
-        "sha256": "68f2b8f711237024cf43f33ad71d39fccc1bca2f2ee635af13c496381d7dfef1",
-        "bytes": 1180
-      },
-      "docs/REPRODUCIBILITY.md": {
-        "sha256": "3977bbc3b04b041663418dbb9da9207663bc4f3a7e11b31126a0ca699918f609",
-        "bytes": 4761
-      },
-      "docs/RESULTS.md": {
-        "sha256": "6c3222dfe5f76ebc27761ab827f518223fb72a8b4c32751626c2b3ab9f9b903b",
-        "bytes": 13881
-      },
-      "evaluation/__init__.py": {
-        "sha256": "cfdb471e49caa65327db5c78942e1316614242f952637c21877f2f048b9294bc",
-        "bytes": 64
-      },
-      "evaluation/evaluate.py": {
-        "sha256": "85060dbeb1314df4f9a9847d5c00cdc257445b5a94731022283d47c5e0ce8baa",
-        "bytes": 5410
-      },
-      "evaluation/summarize_results.py": {
-        "sha256": "48badbe66435e01c23fd7206822f8d8b0f39968b648e3495b8cc0c380f3d2c6d",
-        "bytes": 7179
-      },
-      "improvement_1/embedding_generation/generate_mpnet_embeddings.py": {
-        "sha256": "00dfa93d26963a836cd1308565c7e804ec20eeef694bfc9fe9faba875e424990",
-        "bytes": 3594
-      },
-      "improvement_2/__init__.py": {
-        "sha256": "29216838234e6347dcba5a1baddb481c17c693d56bd2cc43f7f7f94901a31bcb",
-        "bytes": 56
-      },
-      "improvement_2/active_learning/__init__.py": {
-        "sha256": "d304279e079cc67d2500c762e20352540b7b00f3e5b32710ebc574e5d93232f8",
-        "bytes": 45
-      },
-      "improvement_2/active_learning/acquisition.py": {
-        "sha256": "e6aaf8c37dad98097fa893af415cdeb0e4bfbe15c26ce4ca9f5a5f2a19db6810",
-        "bytes": 4269
-      },
-      "improvement_2/active_learning/protocols.py": {
-        "sha256": "7ccba88381389d4f9973c10ac36e2c465dead9ef0102e026c0a8f26dac4abadb",
-        "bytes": 4022
-      },
-      "improvement_2/active_learning/workflow.py": {
-        "sha256": "f62c6ea803c0e62105e59cd6aa5e1d32bf5c6a25f865c49f42300c7ea3e16085",
-        "bytes": 16094
-      },
-      "models/__init__.py": {
-        "sha256": "0d43f27ddfc675f60a67cec2ad5d7a6ee010797810341d30a0114a408e2be515",
-        "bytes": 51
-      },
-      "models/architecture_adapter.py": {
-        "sha256": "f94c9cb0a109158d89e666862342527c80abc99805746c1c1e8f31cf63bf8faf",
-        "bytes": 8326
-      },
-      "preprocessing/__init__.py": {
-        "sha256": "33dce60d3214e96fc0dea458434efc1013c430bf4a76ac2f9ca5c0c2b8da3579",
-        "bytes": 49
-      },
-      "preprocessing/dataset_loaders.py": {
-        "sha256": "14fb2fb0856f32d62c9a8f422d9ba578f6a0a67106138e1ededdbb1a434dc9d4",
-        "bytes": 7018
-      },
-      "preprocessing/historical_splits.py": {
-        "sha256": "4fae6860a4c98e2ae5339b9465fa1aa4cb3ca816d1af04effad28eab71e971b2",
-        "bytes": 7030
-      },
-      "requirements-embeddings.txt": {
-        "sha256": "d40e6d679ca15beae5b3b64d7d9a6ef744c778bd60086223d4a3862868894a91",
-        "bytes": 237
-      },
-      "requirements.txt": {
-        "sha256": "42bcfad9395621221cb740582bf73b64d186f41cf648786bdad917498ed23dd9",
-        "bytes": 208
-      },
-      "run.py": {
-        "sha256": "a9befa9b90ec632003934d791d1aff76818e6a216136bc4ce65bd43b9044a05f",
-        "bytes": 12888
-      },
-      "tests/test_acquisition.py": {
-        "sha256": "d6e5a928f7d6d9f3e51b3fc89fe4eb5a7979e329717f89197b17cca5813c44f4",
-        "bytes": 2871
-      },
-      "tests/test_active_learning_workflow.py": {
-        "sha256": "f7873cff6c0ee7f1f586bd2f34be4941024a5e421e027d31f1678cd07f54fa0f",
-        "bytes": 7412
-      },
-      "tests/test_checkpoint_management.py": {
-        "sha256": "c5f35ac004c24d9fc657d7d8899b12b0e661f9c38e24cda3e5f609037d9ac344",
-        "bytes": 4908
-      },
-      "tests/test_cli.py": {
-        "sha256": "f8c866d4e0893bac57649af5f30c6dba08bd6c02fd6ab04c60128b8417f5b70a",
-        "bytes": 5689
-      },
-      "tests/test_dataset_loaders.py": {
-        "sha256": "3d2848133b0802e152249f275673e0efb4b9bd10186a19eddfc423f9e603718c",
-        "bytes": 4695
-      },
-      "tests/test_evaluation.py": {
-        "sha256": "46b8563e069d9ba8d97922d924dd814e1302c7aab6658d7559f348b6fbb1aa2c",
-        "bytes": 5841
-      },
-      "training/__init__.py": {
-        "sha256": "77b7425c9d6d5dee1048b3aa1e413880129d79d21fbb6e395a188e6e7a022dd4",
-        "bytes": 58
-      },
-      "training/callbacks.py": {
-        "sha256": "b6d544f50de48019e5b35b1e8192f9cec53d2949574b8cb54fb8d2b11f59f3c5",
-        "bytes": 5524
-      },
-      "training/checkpoint_management.py": {
-        "sha256": "4b1e895d569a268e4616de68270975d76f57fa393ad9618cad3e7edb08b19b67",
-        "bytes": 8448
-      },
-      "training/train.py": {
-        "sha256": "29094bf25748f8f4077fd4f46b2472f97a120187cbe1e462948f8ef8a65fe469",
-        "bytes": 10012
-      }
+  "files": {
+    ".gitignore": {
+      "bytes": 808,
+      "sha256": "c734d05f93ab7a610d3b42e3958e5d271962de10847fc6f2b79677d25f33a670"
+    },
+    "README.md": {
+      "bytes": 5918,
+      "sha256": "4352a3e4712c37684cf610b9f75209417b9d433267b96ff145fdb3bf58c0504c"
+    },
+    "configs/active_learning.json": {
+      "bytes": 1526,
+      "sha256": "16929a7d180274352e2dc9374ba7c1d95cec6b4ae0446892f11d589c80c38b3f"
+    },
+    "configs/architecture.json": {
+      "bytes": 1454,
+      "sha256": "2c2ea491a295e316db1003a94ea04bafe61f30df0087553ea13acc2a05ff1a27"
+    },
+    "configs/dataset_preprocessing.json": {
+      "bytes": 3043,
+      "sha256": "44db550cd071f098babd1b080c93e22be89f9e6e03792055c8baf99bba364362"
+    },
+    "configs/dataset_splits.json": {
+      "bytes": 2463,
+      "sha256": "a9f6f30a87be42cccb3845aa874d4c96a490b95f7391f4430215cf3e1f30eb7f"
+    },
+    "configs/metadata_embeddings.json": {
+      "bytes": 1062,
+      "sha256": "2b877ab5061f1581883f948b648ce333af4779cb6d623bec3c032e18380e3d47"
+    },
+    "configs/standalone_training.json": {
+      "bytes": 11001,
+      "sha256": "128cecded75201dc85d19754a84861fdc9406601b72b23634c595abbf5971493"
+    },
+    "docs/ATTRIBUTION.md": {
+      "bytes": 2369,
+      "sha256": "35ea2310c456a0a7d88c6c05e94cfacb1da5168f0cd0a36cc1ebe19a92e71d05"
+    },
+    "docs/ENVIRONMENT.md": {
+      "bytes": 1180,
+      "sha256": "68f2b8f711237024cf43f33ad71d39fccc1bca2f2ee635af13c496381d7dfef1"
+    },
+    "docs/REPRODUCIBILITY.md": {
+      "bytes": 5241,
+      "sha256": "942851010ef0fb70ce6e582257ae87555a5ad843dc570182135a13bd5a4b5246"
+    },
+    "docs/RESULTS.md": {
+      "bytes": 13881,
+      "sha256": "6c3222dfe5f76ebc27761ab827f518223fb72a8b4c32751626c2b3ab9f9b903b"
+    },
+    "evaluation/__init__.py": {
+      "bytes": 64,
+      "sha256": "cfdb471e49caa65327db5c78942e1316614242f952637c21877f2f048b9294bc"
+    },
+    "evaluation/evaluate.py": {
+      "bytes": 5410,
+      "sha256": "85060dbeb1314df4f9a9847d5c00cdc257445b5a94731022283d47c5e0ce8baa"
+    },
+    "evaluation/summarize_results.py": {
+      "bytes": 7179,
+      "sha256": "48badbe66435e01c23fd7206822f8d8b0f39968b648e3495b8cc0c380f3d2c6d"
+    },
+    "improvement_1/embedding_generation/generate_mpnet_embeddings.py": {
+      "bytes": 3594,
+      "sha256": "00dfa93d26963a836cd1308565c7e804ec20eeef694bfc9fe9faba875e424990"
+    },
+    "improvement_2/__init__.py": {
+      "bytes": 56,
+      "sha256": "29216838234e6347dcba5a1baddb481c17c693d56bd2cc43f7f7f94901a31bcb"
+    },
+    "improvement_2/active_learning/__init__.py": {
+      "bytes": 45,
+      "sha256": "d304279e079cc67d2500c762e20352540b7b00f3e5b32710ebc574e5d93232f8"
+    },
+    "improvement_2/active_learning/acquisition.py": {
+      "bytes": 4269,
+      "sha256": "e6aaf8c37dad98097fa893af415cdeb0e4bfbe15c26ce4ca9f5a5f2a19db6810"
+    },
+    "improvement_2/active_learning/protocols.py": {
+      "bytes": 4022,
+      "sha256": "7ccba88381389d4f9973c10ac36e2c465dead9ef0102e026c0a8f26dac4abadb"
+    },
+    "improvement_2/active_learning/workflow.py": {
+      "bytes": 16094,
+      "sha256": "f62c6ea803c0e62105e59cd6aa5e1d32bf5c6a25f865c49f42300c7ea3e16085"
+    },
+    "models/__init__.py": {
+      "bytes": 51,
+      "sha256": "0d43f27ddfc675f60a67cec2ad5d7a6ee010797810341d30a0114a408e2be515"
+    },
+    "models/architecture_adapter.py": {
+      "bytes": 8326,
+      "sha256": "f94c9cb0a109158d89e666862342527c80abc99805746c1c1e8f31cf63bf8faf"
+    },
+    "preprocessing/__init__.py": {
+      "bytes": 49,
+      "sha256": "33dce60d3214e96fc0dea458434efc1013c430bf4a76ac2f9ca5c0c2b8da3579"
+    },
+    "preprocessing/dataset_loaders.py": {
+      "bytes": 7018,
+      "sha256": "14fb2fb0856f32d62c9a8f422d9ba578f6a0a67106138e1ededdbb1a434dc9d4"
+    },
+    "preprocessing/historical_splits.py": {
+      "bytes": 7030,
+      "sha256": "4fae6860a4c98e2ae5339b9465fa1aa4cb3ca816d1af04effad28eab71e971b2"
+    },
+    "requirements-embeddings.txt": {
+      "bytes": 237,
+      "sha256": "d40e6d679ca15beae5b3b64d7d9a6ef744c778bd60086223d4a3862868894a91"
+    },
+    "requirements.txt": {
+      "bytes": 208,
+      "sha256": "42bcfad9395621221cb740582bf73b64d186f41cf648786bdad917498ed23dd9"
+    },
+    "run.py": {
+      "bytes": 12888,
+      "sha256": "a9befa9b90ec632003934d791d1aff76818e6a216136bc4ce65bd43b9044a05f"
+    },
+    "tests/test_acquisition.py": {
+      "bytes": 2871,
+      "sha256": "d6e5a928f7d6d9f3e51b3fc89fe4eb5a7979e329717f89197b17cca5813c44f4"
+    },
+    "tests/test_active_learning_workflow.py": {
+      "bytes": 7412,
+      "sha256": "f7873cff6c0ee7f1f586bd2f34be4941024a5e421e027d31f1678cd07f54fa0f"
+    },
+    "tests/test_checkpoint_management.py": {
+      "bytes": 4908,
+      "sha256": "c5f35ac004c24d9fc657d7d8899b12b0e661f9c38e24cda3e5f609037d9ac344"
+    },
+    "tests/test_cli.py": {
+      "bytes": 5689,
+      "sha256": "f8c866d4e0893bac57649af5f30c6dba08bd6c02fd6ab04c60128b8417f5b70a"
+    },
+    "tests/test_dataset_loaders.py": {
+      "bytes": 4695,
+      "sha256": "3d2848133b0802e152249f275673e0efb4b9bd10186a19eddfc423f9e603718c"
+    },
+    "tests/test_evaluation.py": {
+      "bytes": 5841,
+      "sha256": "46b8563e069d9ba8d97922d924dd814e1302c7aab6658d7559f348b6fbb1aa2c"
+    },
+    "training/__init__.py": {
+      "bytes": 58,
+      "sha256": "77b7425c9d6d5dee1048b3aa1e413880129d79d21fbb6e395a188e6e7a022dd4"
+    },
+    "training/callbacks.py": {
+      "bytes": 5524,
+      "sha256": "b6d544f50de48019e5b35b1e8192f9cec53d2949574b8cb54fb8d2b11f59f3c5"
+    },
+    "training/checkpoint_management.py": {
+      "bytes": 8448,
+      "sha256": "4b1e895d569a268e4616de68270975d76f57fa393ad9618cad3e7edb08b19b67"
+    },
+    "training/train.py": {
+      "bytes": 10012,
+      "sha256": "29094bf25748f8f4077fd4f46b2472f97a120187cbe1e462948f8ef8a65fe469"
     }
+  },
+  "methodological_improvement_count": 2,
+  "methodological_improvements": [
+    "MPNet semantic metadata embeddings",
+    "Least-confidence active learning"
+  ],
+  "payload_file_count": 39,
+  "previous_release_manifest_sha256": "16886cdb2e1cda5d10077357fc621c7872125d8300504cf6f5cb83dac11d12b8",
+  "project": "MALIC",
+  "release_status": "publication_ready",
+  "repository": "https://github.com/m-amin-malik/MALIC",
+  "schema_version": 2,
+  "total_repository_files": 40,
+  "verification": {
+    "full_training_reproducibility_established": false,
+    "historical_research_sources_previously_verified": 88,
+    "new_inference_performed": false,
+    "new_statistical_tests_performed": false,
+    "new_training_performed": false,
+    "previous_automated_tests_passed": 75,
+    "previous_automated_tests_total": 75,
+    "previous_cli_smoke_tests_passed": 2,
+    "previous_cli_smoke_tests_total": 2
   }
 }

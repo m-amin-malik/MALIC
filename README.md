@@ -190,5 +190,18 @@ protocols, historical limitations and checkpoint verification.
 
 See [Attribution](docs/ATTRIBUTION.md).
 
-Public redistribution approval remains pending.
+The author has confirmed authority to publish the MALIC implementation.
 No upstream license or redistribution permission is asserted.
+
+
+## Publication scope
+
+MALIC publishes the independently developed research extensions (MPNet metadata
+representation and least-confidence active learning), with any third-party
+material subject to applicable permissions. The original DeepMetaIoT architecture
+is used through an externally obtained, pinned checkout; its source code,
+datasets, checkpoints and generated embeddings are not bundled.
+
+The author has confirmed authority to publish this implementation. No upstream
+redistribution permission or general open-source license is asserted. See
+[Attribution and licensing](docs/ATTRIBUTION.md) for details.
