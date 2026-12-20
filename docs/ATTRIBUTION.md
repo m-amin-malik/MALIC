@@ -1,56 +1,54 @@
 # Attribution and Licensing Status
 
-## Original Research
+## Original research
 
-DeepMetaIoT: A Multimodal Deep Learning Framework Harnessing
-Metadata for IoT Sensor Data Classification.
+Muhammad Sakib Khan Inan, Kewen Liao, Haifeng Shen, Prem Prakash Jayaraman,
+Federico Montori, and Dimitrios Georgakopoulos.
+*DeepMetaIoT: A Multimodal Deep Learning Framework Harnessing Metadata for
+IoT Sensor Data Classification*. IEEE Internet of Things Journal, 2025,
+12(20), 42352–42363. DOI: https://doi.org/10.1109/JIOT.2025.3595556.
 
-IEEE Internet of Things Journal, 2025.
-
-Original implementation:
-
-https://github.com/skinan/DeepMetaIoT
+Original implementation: https://github.com/skinan/DeepMetaIoT
 
 Recorded upstream commit:
-
 `da126d9163e029ed839f43beef3653e65ecce850`
 
-## Research Extensions
+Please cite the original paper when using its research resources.
 
-1. Enhanced metadata representation using MPNet embeddings.
-2. Uncertainty-based active learning using Least Confidence.
+## MALIC research extensions
 
-MALIC combines these two methodological enhancements. Their combined evaluation is an integrated experimental configuration, not a third independent improvement.
+1. Enhanced semantic metadata representation using MPNet embeddings.
+2. Uncertainty-based active learning using least-confidence acquisition.
 
-The original research and architecture are attributed
-to their original authors.
+MALIC combines these two enhancements. Their integrated evaluation is not
+a third independent methodological contribution. Credit for the underlying
+DeepMetaIoT architecture remains with its original authors.
 
-## External Dependencies
+## External resources
 
-The original DeepMetaIoT checkout is maintained externally
-and is not bundled with this portable repository.
+This repository does not bundle the original DeepMetaIoT checkout, datasets,
+historical checkpoints, generated embeddings or original paper.
 
-Metadata embedding models are obtained from their respective
-Sentence Transformers model repositories.
+The architecture adapter requires a separately obtained, trusted upstream
+checkout at the recorded commit. It verifies the required source files,
+loads the relevant architecture definitions at runtime, and applies the
+recorded in-memory GRU compatibility adjustment. Users are responsible for
+following applicable upstream terms and obtaining any permissions required
+for their own use of third-party code and data.
 
-Datasets, pretrained checkpoints and generated embeddings
-are not bundled in the current portable repository.
+Metadata encoder checkpoints and Python dependencies are obtained separately
+and remain subject to their respective terms.
 
-## Licensing Status
+## Publication and licensing scope
 
-No root-level upstream license file was found in the audited
-checkout.
+The MALIC author has confirmed that the released implementation consists
+of independently developed or appropriately permitted material, and that
+applicable ownership and publication approvals have been addressed.
 
-This does not establish that redistribution is permitted.
+No upstream license file was located in the recorded checkout during the
+audit. This repository does not claim permission to redistribute upstream
+source code or third-party resources. The author confirmation is not an
+independent legal clearance or a license grant from the upstream authors.
 
-Before public publication:
-
-- Verify the applicable upstream license or obtain permission.
-- Review adapted upstream code and configuration content.
-- Verify dataset and pretrained-model usage conditions.
-- Verify ownership and licensing of the research extensions.
-- Obtain necessary institutional or co-author approval.
-
-No public redistribution license is assigned by this document.
-
-Public release approval remains pending.
+No general open-source redistribution license is assigned to MALIC by this
+document. Third-party rights and terms remain unaffected.

@@ -143,4 +143,14 @@ integrity evidence were preserved and verified.
 - Feature, metadata and label alignment remains caller-dependent.
 - Optimizer-state equivalence is not verified.
 - Active learning automatic resume is disabled.
-- Upstream redistribution permission remains unresolved.
+- Upstream source redistribution permission is not asserted; the upstream checkout is obtained separately.
+
+
+## Publication scope
+
+The MALIC implementation is provided separately from the original
+DeepMetaIoT checkout and research resources. Obtain external dependencies
+and datasets from their respective sources under applicable terms. The
+documented tests and historical numerical verification do not establish
+independent end-to-end training reproducibility. See
+[ATTRIBUTION.md](ATTRIBUTION.md) for publication and licensing scope.
