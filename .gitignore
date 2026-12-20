@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Credentials and private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+service_account*.json
+
+# Local IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# External upstream repository
+upstream/
+external/
+
+# Raw datasets and generated arrays
+data/
+datasets/
+*.npy
+*.npz
+*.pkl
+*.pickle
+
+# Model checkpoints and weights
+checkpoints/
+*.keras
+*.h5
+*.hdf5
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# Training logs and generated runs
+logs/
+runs/
+wandb/
+tensorboard/
+
+# Internal preparation and review reports
+github_preparation/
+release_review/
+code_review/
+final_selection/
+
+# Temporary files and archives
+*.tmp
+*.zip
+*.tar.gz
